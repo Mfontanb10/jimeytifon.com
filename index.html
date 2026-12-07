@@ -882,23 +882,25 @@ footer {
     btn.textContent = 'Enviando...';
     var data = new FormData(form);
     var params = new URLSearchParams();
-    var params = new URLSearchParams();
     params.append('nombre', data.get('NombreApellido') || '');
     params.append('restriccion', data.get('Restriccion') || '');
     params.append('mensaje', data.get('Mensaje') || '');
-    fetch('https://script.google.com/macros/s/AKfycbxasOX6TAL5VdIdTjuMaPRhN8uFjtAV5prhzCw-ah55yFVuNLWPJoTMsusJh34QrIZQ/exec', {method:'POST',mode:'no-cors',body:params})
-    .then(function(){
+    fetch('https://script.google.com/macros/s/AKfycbxasOX6TAL5VdIdTjuMaPRhN8uFjtAV5prhzCw-ah55yFVuNLWPJoTMsusJh34QrIZQ/exec', {
+      method: 'POST',
+      mode: 'no-cors',
+      body: params
+    }).then(function(){
+      form.style.display = 'none';
       msg.style.color = 'var(--terracotta)';
-      msg.textContent = '¡Gracias! Tu respuesta fue registrada 🎉';
-      form.reset();
+      msg.style.fontSize = '1.1rem';
+      msg.style.lineHeight = '1.8';
+      msg.style.textAlign = 'center';
+      msg.innerHTML = '<div style="font-size:2.5rem;margin-bottom:16px;">🎉</div><strong>¡Gracias!</strong><br>Tu respuesta fue registrada.<br>¡Nos vemos en Punta del Este!';
+    }).catch(function(){
       btn.disabled = false;
       btn.textContent = 'Confirmar';
-    })
-    .catch(function(){
       msg.style.color = 'var(--warm-gray)';
       msg.textContent = 'Hubo un error. Por favor intentá de nuevo.';
-      btn.disabled = false;
-      btn.textContent = 'Confirmar';
     });
   });
 })();
