@@ -839,6 +839,71 @@ footer {
   </div>
 </div>
 
+<!-- RSVP -->
+<section class="section" id="rsvp" style="background:var(--ivory);">
+  <div class="section-inner">
+    <div style="text-align:center;margin-bottom:48px;" class="reveal">
+      <h2 class="section-title" style="font-size:clamp(2.8rem,6vw,5rem);">RSVP</h2>
+      <div class="divider" style="margin:24px auto;"></div>
+      <p style="color:var(--warm-gray);font-size:1rem;line-height:1.7;max-width:520px;margin:0 auto;">Confirm&aacute; tu asistencia</p>
+    </div>
+    <div style="max-width:600px;margin:0 auto;" class="reveal">
+      <form id="rsvp-form" style="display:flex;flex-direction:column;gap:20px;">
+        <div>
+          <label style="display:block;font-family:'Jost',sans-serif;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--terracotta);margin-bottom:8px;">Nombre y Apellido</label>
+          <input type="text" name="NombreApellido" required placeholder="Tu nombre y apellido" style="width:100%;box-sizing:border-box;padding:14px 16px;border:1px solid var(--sand);border-radius:2px;font-family:'Jost',sans-serif;font-size:0.95rem;color:var(--charcoal);background:var(--cream);outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--terracotta)'" onblur="this.style.borderColor='var(--sand)'">
+        </div>
+        <div>
+          <label style="display:block;font-family:'Jost',sans-serif;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--terracotta);margin-bottom:8px;">Restricci&oacute;n Alimentaria</label>
+          <input type="text" name="Restriccion" placeholder="Celiac&iacute;a, vegetariano, alergia... (opcional)" style="width:100%;box-sizing:border-box;padding:14px 16px;border:1px solid var(--sand);border-radius:2px;font-family:'Jost',sans-serif;font-size:0.95rem;color:var(--charcoal);background:var(--cream);outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--terracotta)'" onblur="this.style.borderColor='var(--sand)'">
+        </div>
+        <div>
+          <label style="display:block;font-family:'Jost',sans-serif;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--terracotta);margin-bottom:8px;">Dej&aacute;nos un mensaje o canci&oacute;n infaltable para la fiesta</label>
+          <textarea name="Mensaje" rows="4" placeholder="Escrib&iacute; lo que quieras..." style="width:100%;box-sizing:border-box;padding:14px 16px;border:1px solid var(--sand);border-radius:2px;font-family:'Jost',sans-serif;font-size:0.95rem;color:var(--charcoal);background:var(--cream);outline:none;resize:vertical;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--terracotta)'" onblur="this.style.borderColor='var(--sand)'"></textarea>
+        </div>
+        <div style="text-align:center;">
+          <button type="submit" style="background:var(--terracotta);color:#fff;font-family:'Jost',sans-serif;font-size:0.85rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;padding:16px 48px;border:none;border-radius:2px;cursor:pointer;transition:background 0.2s;box-shadow:0 4px 20px rgba(184,92,56,0.25);" onmouseover="this.style.background='#a0471f'" onmouseout="this.style.background='var(--terracotta)'">Confirmar</button>
+        </div>
+        <div id="rsvp-msg" style="text-align:center;font-family:'Jost',sans-serif;font-size:0.95rem;min-height:24px;"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var form = document.getElementById('rsvp-form');
+  if(!form) return;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var btn = form.querySelector('button[type="submit"]');
+    var msg = document.getElementById('rsvp-msg');
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+    var data = new FormData(form);
+    var params = new URLSearchParams();
+    var params = new URLSearchParams();
+    params.append('Nombre y Apellido', data.get('NombreApellido') || '');
+    params.append('Restricción Alimentaria', data.get('Restriccion') || '');
+    params.append('Mensaje', data.get('Mensaje') || '');
+    fetch('https://script.google.com/macros/s/AKfycbxasOX6TAL5VdIdTjuMaPRhN8uFjtAV5prhzCw-ah55yFVuNLWPJoTMsusJh34QrIZQ/exec', {method:'POST',mode:'no-cors',body:params})
+    .then(function(){
+      msg.style.color = 'var(--terracotta)';
+      msg.textContent = '¡Gracias! Tu respuesta fue registrada 🎉';
+      form.reset();
+      btn.disabled = false;
+      btn.textContent = 'Confirmar';
+    })
+    .catch(function(){
+      msg.style.color = 'var(--warm-gray)';
+      msg.textContent = 'Hubo un error. Por favor intentá de nuevo.';
+      btn.disabled = false;
+      btn.textContent = 'Confirmar';
+    });
+  });
+})();
+</script>
+
 <!-- REGALOS -->
 <section class="section regalos-section" id="regalos">
   <div class="section-inner">
@@ -1130,77 +1195,6 @@ footer {
   </div>
 </section>
 
-<!-- RSVP -->
-<section class="section" id="rsvp" style="background:var(--ivory);">
-  <div class="section-inner">
-    <div style="text-align:center;margin-bottom:48px;" class="reveal">
-      <h2 class="section-title" style="font-size:clamp(2.8rem,6vw,5rem);">RSVP</h2>
-      <div class="divider" style="margin:24px auto;"></div>
-      <p style="color:var(--warm-gray);font-size:1rem;line-height:1.7;max-width:520px;margin:0 auto;">Confirm&aacute; tu asistencia antes del <strong>15 de noviembre de 2026</strong>. Nos ayuda much&iacute;simo para organizar todo.</p>
-    </div>
-    <div style="max-width:600px;margin:0 auto;" class="reveal">
-      <form id="rsvp-form" style="display:flex;flex-direction:column;gap:20px;">
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;">
-          <div>
-            <label style="display:block;font-family:'Jost',sans-serif;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--terracotta);margin-bottom:8px;">Nombre</label>
-            <input type="text" name="Nombre" required placeholder="Tu nombre" style="width:100%;box-sizing:border-box;padding:14px 16px;border:1px solid var(--sand);border-radius:2px;font-family:'Jost',sans-serif;font-size:0.95rem;color:var(--charcoal);background:var(--cream);outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--terracotta)'" onblur="this.style.borderColor='var(--sand)'">
-          </div>
-          <div>
-            <label style="display:block;font-family:'Jost',sans-serif;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--terracotta);margin-bottom:8px;">Apellido</label>
-            <input type="text" name="Apellido" required placeholder="Tu apellido" style="width:100%;box-sizing:border-box;padding:14px 16px;border:1px solid var(--sand);border-radius:2px;font-family:'Jost',sans-serif;font-size:0.95rem;color:var(--charcoal);background:var(--cream);outline:none;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--terracotta)'" onblur="this.style.borderColor='var(--sand)'">
-          </div>
-        </div>
-        <div>
-          <label style="display:block;font-family:'Jost',sans-serif;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--terracotta);margin-bottom:8px;">¿Vas a venir?</label>
-          <select name="Asistencia" required style="width:100%;padding:14px 16px;border:1px solid var(--sand);border-radius:2px;font-family:'Jost',sans-serif;font-size:0.95rem;color:var(--charcoal);background:var(--cream);outline:none;appearance:none;cursor:pointer;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--terracotta)'" onblur="this.style.borderColor='var(--sand)'">
-            <option value="" disabled selected>Seleccioná una opción</option>
-            <option value="Sí, voy a estar! 🎉">Sí, voy a estar! 🎉</option>
-            <option value="No puedo ir 😢">No puedo ir 😢</option>
-          </select>
-        </div>
-        <div>
-          <label style="display:block;font-family:'Jost',sans-serif;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--terracotta);margin-bottom:8px;">Dejanos un mensaje o canción infaltable para la fiesta</label>
-          <textarea name="Mensaje" rows="4" placeholder="Escrib&iacute; lo que quieras..." style="width:100%;box-sizing:border-box;padding:14px 16px;border:1px solid var(--sand);border-radius:2px;font-family:'Jost',sans-serif;font-size:0.95rem;color:var(--charcoal);background:var(--cream);outline:none;resize:vertical;transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--terracotta)'" onblur="this.style.borderColor='var(--sand)'"></textarea>
-        </div>
-        <div style="text-align:center;">
-          <button type="submit" style="background:var(--terracotta);color:#fff;font-family:'Jost',sans-serif;font-size:0.85rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;padding:16px 48px;border:none;border-radius:2px;cursor:pointer;transition:background 0.2s;box-shadow:0 4px 20px rgba(184,92,56,0.25);" onmouseover="this.style.background='#a0471f'" onmouseout="this.style.background='var(--terracotta)'">Confirmar</button>
-        </div>
-        <div id="rsvp-msg" style="text-align:center;font-family:'Jost',sans-serif;font-size:0.95rem;min-height:24px;"></div>
-      </form>
-    </div>
-  </div>
-</section>
-
-<script>
-(function(){
-  var form = document.getElementById('rsvp-form');
-  if(!form) return;
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var btn = form.querySelector('button[type="submit"]');
-    var msg = document.getElementById('rsvp-msg');
-    btn.disabled = true;
-    btn.textContent = 'Enviando...';
-    var data = new FormData(form);
-    var params = new URLSearchParams();
-    data.forEach(function(v,k){ params.append('entry.' + ({Nombre:'2005620554',Apellido:'839337160',Asistencia:'1750957162',Mensaje:'1385559202'}[k]||k), v); });
-    fetch('https://docs.google.com/forms/d/e/1FAIpQLSedCpNn1aqdSJuYlrSQCfMm1MVfwqgJQOCcIEuqjraCqUZmrA/formResponse', {method:'POST',mode:'no-cors',body:params})
-    .then(function(){
-      msg.style.color = 'var(--terracotta)';
-      msg.textContent = '¡Gracias! Tu respuesta fue registrada 🎉';
-      form.reset();
-      btn.disabled = false;
-      btn.textContent = 'Confirmar';
-    })
-    .catch(function(){
-      msg.style.color = 'var(--warm-gray)';
-      msg.textContent = 'Hubo un error. Por favor intentá de nuevo.';
-      btn.disabled = false;
-      btn.textContent = 'Confirmar';
-    });
-  });
-})();
-</script>
 
 <footer>
   <span class="footer-script">Jime &amp; Tifon</span>
