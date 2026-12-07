@@ -842,7 +842,7 @@ footer {
 <!-- RSVP -->
 <section class="section" id="rsvp" style="background:var(--ivory);">
   <div class="section-inner">
-    <div style="text-align:center;margin-bottom:48px;" class="reveal">
+    <div id="rsvp-header" style="text-align:center;margin-bottom:48px;" class="reveal">
       <h2 class="section-title" style="font-size:clamp(2.8rem,6vw,5rem);">RSVP</h2>
       <div class="divider" style="margin:24px auto;"></div>
       <p style="color:var(--warm-gray);font-size:1rem;line-height:1.7;max-width:520px;margin:0 auto;">Confirm&aacute; tu asistencia</p>
@@ -891,11 +891,14 @@ footer {
       body: params
     }).then(function(){
       form.style.display = 'none';
+      var header = document.getElementById('rsvp-header');
+      if(header) header.style.display = 'none';
       msg.style.color = 'var(--terracotta)';
       msg.style.fontSize = '1.1rem';
       msg.style.lineHeight = '1.8';
       msg.style.textAlign = 'center';
-      msg.innerHTML = '<div style="font-size:2.5rem;margin-bottom:16px;">🎉</div><strong>¡Gracias!</strong><br>Tu respuesta fue registrada.<br>¡Nos vemos en Punta del Este!';
+      msg.style.padding = '60px 20px';
+      msg.innerHTML = '<div style="font-size:2.5rem;margin-bottom:16px;">🎉</div><strong style="font-size:1.3rem;">¡Gracias por confirmar!</strong><br><br>Tu respuesta fue registrada.<br>¡Nos vemos en Punta del Este!';
     }).catch(function(){
       btn.disabled = false;
       btn.textContent = 'Confirmar';
